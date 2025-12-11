@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplos Visuales de Flexbox</title>
+    <style>
+        /* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    background: rgba(102, 126, 234, 0.1);
+    padding: 8px;
+    border-left: 4px solid #667eea;
+}
+
+h4 {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+/* Secciones */
+section {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Caja base para los elementos flex */
+.caja {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 15px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-align: center;
+    min-width: 60px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.caja:hover {
+    transform: scale(1.05);
+}
+
+/* Contenedores base */
+.contenedor,
+.contenedor-horizontal,
+.contenedor-vertical,
+.contenedor-wrap,
+.contenedor-align-content {
+    border: 3px dashed #ccc;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    min-height: 100px;
+    display: flex;
+}
+
+/* =========================
+   SECCIÓN 1: DIRECCIÓN
+   ========================= */
+.ejemplo-grupo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.ejemplo {
+    margin-bottom: 20px;
+}
+
+.direccion-row {
+    flex-direction: row;
+}
+
+.direccion-column {
+    flex-direction: column;
+    min-height: 200px;
+}
+
+.direccion-row-reverse {
+    flex-direction: row-reverse;
+}
+
+.direccion-column-reverse {
+    flex-direction: column-reverse;
+    min-height: 200px;
+}
+
+/* =========================
+   SECCIÓN 2: ALINEACIÓN HORIZONTAL
+   ========================= */
+.ejemplo-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ejemplo-individual {
+    margin-bottom: 15px;
+}
+
+.contenedor-horizontal {
+    min-height: 80px;
+    width: 100%;
+    background: linear-gradient(90deg, #f0f0f0 0%, #f0f0f0 50%, #e8e8e8 50%, #e8e8e8 100%);
+    background-size: 40px 100%;
+}
+
+.justify-start {
+    justify-content: flex-start;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-space-between {
+    justify-content: space-between;
+}
+
+.justify-space-around {
+    justify-content: space-around;
+}
+
+.justify-space-evenly {
+    justify-content: space-evenly;
+}
+
+/* =========================
+   SECCIÓN 3: ALINEACIÓN VERTICAL
+   ========================= */
+.contenedor-vertical {
+    min-height: 150px;
+    background: linear-gradient(180deg, #f0f0f0 0%, #f0f0f0 50%, #e8e8e8 50%, #e8e8e8 100%);
+    background-size: 100% 40px;
+}
+
+.caja-pequena {
+    height: 40px;
+}
+
+.caja-mediana {
+    height: 60px;
+}
+
+.caja-grande {
+    height: 80px;
+}
+
+.caja-sin-altura {
+    /* Sin altura definida para demostrar stretch */
+    height: auto;
+}
+
+.align-start {
+    align-items: flex-start;
+}
+
+.align-end {
+    align-items: flex-end;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.align-stretch {
+    align-items: stretch;
+}
+
+.align-stretch .caja-sin-altura {
+    /* Las cajas sin altura se estirarán */
+    padding: 20px;
+}
+
+.align-baseline {
+    align-items: baseline;
+}
+
+/* =========================
+   SECCIÓN 4: WRAP Y ALIGN-CONTENT
+   ========================= */
+.ejemplo-wrap-grupo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.ejemplo-wrap {
+    margin-bottom: 20px;
+}
+
+.contenedor-wrap {
+    width: 100%;
+    min-height: 120px;
+    background: repeating-linear-gradient(
+        90deg,
+        #f0f0f0,
+        #f0f0f0 100px,
+        #e8e8e8 100px,
+        #e8e8e8 200px
+    );
+}
+
+.wrap-nowrap {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.wrap-wrap {
+    flex-wrap: wrap;
+}
+
+.wrap-wrap-reverse {
+    flex-wrap: wrap-reverse;
+}
+
+/* Estilos para align-content */
+.subtitulo-align-content {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ejemplo-align-content-grupo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.ejemplo-align-content {
+    margin-bottom: 20px;
+}
+
+.contenedor-align-content {
+    width: 100%;
+    height: 200px;
+    flex-wrap: wrap;
+    background: repeating-linear-gradient(
+        0deg,
+        #f0f0f0,
+        #f0f0f0 40px,
+        #e8e8e8 40px,
+        #e8e8e8 80px
+    );
+}
+
+.contenedor-align-content .caja {
+    width: calc(33% - 10px);
+    min-width: 80px;
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+}
+
+.content-start {
+    align-content: flex-start;
+}
+
+.content-end {
+    align-content: flex-end;
+}
+
+.content-center {
+    align-content: center;
+}
+
+.content-space-between {
+    align-content: space-between;
+}
+
+.content-space-around {
+    align-content: space-around;
+}
+
+.content-space-evenly {
+    align-content: space-evenly;
+}
+
+/* Efectos y mejoras visuales */
+.contenedor:before,
+.contenedor-horizontal:before,
+.contenedor-vertical:before,
+.contenedor-wrap:before,
+.contenedor-align-content:before {
+    content: '';
+    position: absolute;
+    opacity: 0.1;
+}
+
+/* Indicadores visuales para mejor comprensión */
+.contenedor-horizontal::after {
+    content: '← EJE PRINCIPAL (horizontal) →';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.contenedor-vertical::after {
+    content: '↕ EJE CRUZADO (vertical)';
+    position: absolute;
+    right: -130px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .ejemplo-grupo {
+        grid-template-columns: 1fr;
+    }
+    
+    .ejemplo-wrap-grupo {
+        grid-template-columns: 1fr;
+    }
+    
+    .ejemplo-align-content-grupo {
+        grid-template-columns: 1fr;
+    }
+    
+    section {
+        padding: 20px;
+    }
+    
+    .contenedor-vertical::after,
+    .contenedor-horizontal::after {
+        display: none;
+    }
+}
+
+/* Animación suave al cargar */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeIn 0.6s ease-out;
+}
+
+section:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+section:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+section:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+section:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+/* Estilos para impresión */
+@media print {
+    body {
+        background: white;
+    }
+    
+    section {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+    
+    .caja:hover {
+        transform: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <h1>Ejemplos Visuales de Flexbox</h1>
+
+    <!-- SECCIÓN 1: DIRECCIÓN -->
+    <section class="seccion-direccion">
+        <h2>1. Dirección de los elementos (flex-direction)</h2>
+        
+        <div class="ejemplo-grupo">
+            <div class="ejemplo">
+                <h3>flex-direction: row (fila)</h3>
+                <div class="contenedor direccion-row">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                </div>
+            </div>
+
+            <div class="ejemplo">
+                <h3>flex-direction: column (columna)</h3>
+                <div class="contenedor direccion-column">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                </div>
+            </div>
+
+            <div class="ejemplo">
+                <h3>flex-direction: row-reverse</h3>
+                <div class="contenedor direccion-row-reverse">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                </div>
+            </div>
+
+            <div class="ejemplo">
+                <h3>flex-direction: column-reverse</h3>
+                <div class="contenedor direccion-column-reverse">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: ALINEACIÓN HORIZONTAL -->
+    <section class="seccion-alineacion-horizontal">
+        <h2>2. Alineación Horizontal (justify-content)</h2>
+        
+        <div class="ejemplo-columna">
+            <div class="ejemplo-individual">
+                <h3>justify-content: flex-start</h3>
+                <div class="contenedor-horizontal justify-start">
+                    <div class="caja">A</div>
+                    <div class="caja">B</div>
+                    <div class="caja">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-individual">
+                <h3>justify-content: flex-end</h3>
+                <div class="contenedor-horizontal justify-end">
+                    <div class="caja">A</div>
+                    <div class="caja">B</div>
+                    <div class="caja">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-individual">
+                <h3>justify-content: center</h3>
+                <div class="contenedor-horizontal justify-center">
+                    <div class="caja">A</div>
+                    <div class="caja">B</div>
+                    <div class="caja">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-individual">
+                <h3>justify-content: space-between</h3>
+                <div class="contenedor-horizontal justify-space-between">
+                    <div class="caja">A</div>
+                    <div class="caja">B</div>
+                    <div class="caja">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-individual">
+                <h3>justify-content: space-around</h3>
+                <div class="contenedor-horizontal justify-space-around">
+                    <div class="caja">A</div>
+                    <div class="caja">B</div>
+                    <div class="caja">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-individual">
+                <h3>justify-content: space-evenly</h3>
+                <div class="contenedor-horizontal justify-space-evenly">
+                    <div class="caja">A</div>
+                    <div class="caja">B</div>
+                    <div class="caja">C</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: ALINEACIÓN VERTICAL -->
+    <section class="seccion-alineacion-vertical">
+        <h2>3. Alineación Vertical (align-items)</h2>
+        
+        <div class="ejemplo-grupo">
+            <div class="ejemplo">
+                <h3>align-items: flex-start</h3>
+                <div class="contenedor-vertical align-start">
+                    <div class="caja caja-pequena">A</div>
+                    <div class="caja caja-mediana">B</div>
+                    <div class="caja caja-grande">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo">
+                <h3>align-items: flex-end</h3>
+                <div class="contenedor-vertical align-end">
+                    <div class="caja caja-pequena">A</div>
+                    <div class="caja caja-mediana">B</div>
+                    <div class="caja caja-grande">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo">
+                <h3>align-items: center</h3>
+                <div class="contenedor-vertical align-center">
+                    <div class="caja caja-pequena">A</div>
+                    <div class="caja caja-mediana">B</div>
+                    <div class="caja caja-grande">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo">
+                <h3>align-items: stretch</h3>
+                <div class="contenedor-vertical align-stretch">
+                    <div class="caja caja-sin-altura">A</div>
+                    <div class="caja caja-sin-altura">B</div>
+                    <div class="caja caja-sin-altura">C</div>
+                </div>
+            </div>
+
+            <div class="ejemplo">
+                <h3>align-items: baseline</h3>
+                <div class="contenedor-vertical align-baseline">
+                    <div class="caja caja-pequena">Aa</div>
+                    <div class="caja caja-mediana" style="font-size: 24px;">Bb</div>
+                    <div class="caja caja-grande" style="font-size: 12px;">Cc</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: WRAP Y ALINEACIÓN DE MÚLTIPLES LÍNEAS -->
+    <section class="seccion-wrap">
+        <h2>4. Desborde y Alineación de Múltiples Líneas</h2>
+        
+        <div class="ejemplo-wrap-grupo">
+            <div class="ejemplo-wrap">
+                <h3>flex-wrap: nowrap (default)</h3>
+                <div class="contenedor-wrap wrap-nowrap">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                    <div class="caja">7</div>
+                    <div class="caja">8</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-wrap">
+                <h3>flex-wrap: wrap</h3>
+                <div class="contenedor-wrap wrap-wrap">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                    <div class="caja">7</div>
+                    <div class="caja">8</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-wrap">
+                <h3>flex-wrap: wrap-reverse</h3>
+                <div class="contenedor-wrap wrap-wrap-reverse">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                    <div class="caja">7</div>
+                    <div class="caja">8</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="subtitulo-align-content">align-content (para múltiples líneas con wrap)</h3>
+        
+        <div class="ejemplo-align-content-grupo">
+            <div class="ejemplo-align-content">
+                <h4>align-content: flex-start</h4>
+                <div class="contenedor-align-content content-start">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-align-content">
+                <h4>align-content: flex-end</h4>
+                <div class="contenedor-align-content content-end">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-align-content">
+                <h4>align-content: center</h4>
+                <div class="contenedor-align-content content-center">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-align-content">
+                <h4>align-content: space-between</h4>
+                <div class="contenedor-align-content content-space-between">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-align-content">
+                <h4>align-content: space-around</h4>
+                <div class="contenedor-align-content content-space-around">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                </div>
+            </div>
+
+            <div class="ejemplo-align-content">
+                <h4>align-content: space-evenly</h4>
+                <div class="contenedor-align-content content-space-evenly">
+                    <div class="caja">1</div>
+                    <div class="caja">2</div>
+                    <div class="caja">3</div>
+                    <div class="caja">4</div>
+                    <div class="caja">5</div>
+                    <div class="caja">6</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

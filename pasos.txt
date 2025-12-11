@@ -1,0 +1,7 @@
+Sección	Propiedades requeridas
+.header	display: flex, justify-content: space-between, align-items: center
+.main-container	display: flex (para colocar sidebar y content en fila)
+.sidebar	display: flex, flex-direction: column
+.content	display: flex, flex-direction: column
+.stats-grid	display: flex, flex-wrap: wrap
+.bottom-section	display: flex

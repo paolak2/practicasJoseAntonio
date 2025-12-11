@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Ejemplo1</title>
+</head>
+<body>
+    <h2>Ejemplo flex grow</h2>
+    <p>flex grow nos permite que los elementos se adapten al espacio que tienen</p>
+    <p>No se usa en el contenedor principal sino en los hijos</p>
+    <p>flex-grow:1 significa que cada uno va a tener el mismo espacio</p>
+    <section id="contenedor">
+        <div class="caja red">caja 1</div>
+        <div class="caja green">caja 2</div>
+        <div class="caja blue">caja 3</div>
+        <div class="caja orange">caja 4</div>
+    </section>
+    
+    <p>Cada elemento tiene un flex-grow distinto</p>
+    <p>flex-shrink reduce la caja la azul tiene flex-shrink: 7 la limita el padding y el contenido </p>
+    <section id="contenedor2">
+        <div class="caja2 red2">caja 1</div>
+        <div class="caja2 green2">caja 2</div>
+        <div class="caja2 blue2">caja 3</div>
+        <div class="caja2 orange2">caja 4</div>
+    </section>
+</body>
+</html>

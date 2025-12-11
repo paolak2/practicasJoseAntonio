@@ -1,0 +1,71 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+/*Requisitos CSS:
+Elemento #navbar:
+Debe usar Flexbox
+Los elementos hijos (logo y menú) deben estar en los extremos
+Alineación vertical centrada
+Fondo azul oscuro (#2c3e50)
+Padding vertical de 15px
+Padding horizontal de 30px
+*/
+#nav-bar{
+    display: flex;
+    justify-content: space-between;
+    background-color: #2c3e50;
+    padding: 15px 30px;
+}
+/*Elemento .logo:
+Color de texto blanco
+Tamaño de fuente 24px
+Negrita (font-weight: bold)*/
+.logo{
+    color: whitesmoke;
+    font-size: 24px;
+    font-weight: bolder;
+}
+.menu{
+    display: flex;
+    justify-content: space-evenly;
+    width: 40%;
+    flex-wrap: wrap;
+}
+.menu li{
+    flex-direction: row;
+    list-style: none;
+}
+/*Elemento .menu:
+Debe usar Flexbox
+Los li deben estar en fila
+Espacio de 30px entre cada elemento del menú
+Sin puntos de lista (list-style: none)
+Sin padding ni margin
+Enlaces dentro de .menu:
+Color blanco
+Sin subrayado (text-decoration: none)
+Al pasar el ratón (hover), cambiar color a cyan (#3498db)
+Transición suave de 0.3s
+*/
+.menu a{
+    color: whitesmoke;
+    text-decoration: none;
+}
+.menu a:hover{
+    color: #3498db;
+    transition: 0.3s;
+}
+/*Bonus (opcional): Añade una media query para pantallas pequeñas (max-width: 768px) donde: - El navbar cambie a dirección columna - El logo esté centrado - El menú también esté centrado - Los items del menú se apilen verticalmente con espacio entre ellos*/
+@media (max-width: 768px){
+    #nav-bar{
+    flex-direction: column;
+    align-items: center;
+    }
+    .menu{
+    flex-direction: column;
+    align-items: center;
+    }
+
+}

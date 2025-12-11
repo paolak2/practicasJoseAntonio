@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        .caja{
+            border: 1px solid black;
+            font-size: 24px;
+            color: aliceblue;
+        }
+        .color1{
+            background-color: red;
+            grid-column-start: 1;
+            grid-column-end: 4;
+        }
+        .color2{
+            background-color: green;
+            /* grid-row-start: 2;
+            grid-row-end: -1; */
+            grid-row: 2/ -1;
+        }
+        .color3{
+            background-color: blue;
+            /* grid-column-start: 2;
+            grid-column-end: -1; */
+            grid-column: 2/ -1;
+            /* grid-row-start: 2;
+            grid-row-end: -1; */
+            grid-row: 2/-1;
+        }
+        .color4{
+            background-color: black;
+        }
+        .color5{
+            background-color: orange;
+        }
+
+        #contenedor{
+            display: grid;/*inline-grid es para el contenedor padre el tamaño, grid solo ocupa todo el espacio*/
+            border: 3px solid olive;
+            row-gap: 10px;
+            column-gap: 10px;
+            margin-left: 20px;
+            margin-right: 20px;
+            width: 1200px;
+            grid-template-columns: 1fr 1fr 1.5fr;
+            grid-template-rows: repeat(5, 100px);
+            /* grid-template-columns: minmax(200px, 1fr) 300px; */
+            /* grid-template-columns: repeat(5, 20%); */
+            /* grid-template-columns: 1fr 1fr 2fr 0.5fr; */
+            /* grid-template-columns: [nav]25% [cuerpo]40% [resto]20%; */
+            /* grid-template-columns: 25% 40% 100px auto; */
+            /* grid-template-columns: auto auto auto auto; */
+            /* grid-template-columns: 20% 80%; */
+            /* grid-template-rows: 33% 20% 20% auto; */
+        }
+    </style>
+</head>
+<body>
+    <div id="contenedor">
+        <!--div.color${contenedor$}*5-->
+        <div class="caja color1">contenedor1</div>
+        <div class="caja color2">contenedor2</div>
+        <div class="caja color3">contenedor3</div>
+        <div class="caja color4">contenedor4</div>
+        <div class="caja color5">contenedor5</div>
+    </div>
+</body>
+</html>

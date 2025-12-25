@@ -1,0 +1,120 @@
+:root{
+    /* 1. Definimos el color base desglosado (Un azul bonito) */
+    --primary-h: 210;
+    --primary-s: 100%;
+    --primary-l: 50%;
+
+    /* 2. Reconstruimos el color base */
+    --color-primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+
+    /* 3. Creamos variaciones usando CALC */
+    
+    /* Más oscuro: Restamos luminosidad */
+    --color-primary-dark: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) - 20%));
+    
+    /* Más claro: Sumamos luminosidad */
+    --color-primary-light: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) + 30%));
+
+    /* Complementario: Sumamos 180 grados a la rueda de color */
+    --color-secondary: hsl(calc(var(--primary-h) + 180), var(--primary-s), var(--primary-l));
+}
+*{
+    box-sizing: border-box;
+}
+
+#ejemplo1 {
+    width: 80%;
+    margin-left: 30px;
+    display: grid;
+    grid-template-columns: 200px 1fr; /* Definimos anchos */
+    grid-template-rows: 100px 1fr 50px; /* Definimos altos */
+
+   
+    grid-template-areas:
+        "cabecera   cabecera"   /* Fila 1: Todo cabecera */
+        "menu       contenido"  /* Fila 2: Menú izq, contenido der */
+        "pie        pie";       /* Fila 3: Todo pie */
+}
+
+.header  { grid-area: cabecera; background-color: var(--color-primary);}
+.sidebar { grid-area: menu; background-color: var(--color-primary-dark);}
+.main    { grid-area: contenido; background-color: var(--color-primary-light);}
+.footer  { grid-area: pie; background-color: var(--color-secondary);}
+
+
+#contenedor{
+    display: grid;
+    row-gap: 10px;
+    column-gap: 10px;
+    grid-template-columns: repeat(4,20%);
+    grid-template-rows: repeat(5,100px);
+ 
+    grid-template-areas: 
+    /*
+    Primera area va ocupar 4 columnas y una fila
+    */
+    "Cabecera Cabecera Cabecera Cabecera"
+    /*
+    Un espacio para el nav un hueco y dos para los items
+    */
+    "Nav . Items1 Items2"
+    "Nav . Items3 Items4"
+    "Nav . Items5 Items6"
+    /*
+    Cuatro elementos para el pie
+    */
+    "Pie Pie Pie Pie";
+}
+
+.caja{
+   
+    border: 1px solid black;
+}
+
+
+/*Estos elemento los coloca auto-row*/
+.red{
+    background-color: red;
+    grid-area: Items1;
+}
+.green{
+    background-color: green;
+    grid-area: Items2;
+}
+.blue{
+    background-color: blue;
+    grid-area: Items3;
+}
+.orange{
+    background-color: orange;
+    grid-area: Items4;
+}
+
+.red2{
+    background-color: red;
+    grid-area: Items5;
+}
+.green2{
+    background-color: green;
+    grid-area: Items6;
+}
+
+.cabecera{
+    background-color: bisque;
+    grid-area: Cabecera;
+    
+    
+}
+
+.nav{
+    background-color: olive;
+    grid-area: Nav;
+   
+    
+}
+
+.pie{
+    background-color: cadetblue;
+    grid-area: Pie;
+   
+}

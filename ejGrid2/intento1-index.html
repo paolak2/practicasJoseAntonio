@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    }
+
+    body {
+    background: #eee; /* solo para ver el fondo */
+    }
+
+    .page {
+    max-width: 900px;   /* ancho del diseño */
+    margin: 0 auto;      /* CENTRA y crea espacios laterales */
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 1rem;
+    }
+
+    .header {
+    width: 100%;                 /* fondo full width */
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    }
+
+    /* ESTE ES EL QUE MANDA */
+    .header-inner {
+    max-width: var(--ancho-pagina);
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between; /* AQUÍ funciona */
+    align-items: center;
+
+    padding: 1rem;
+    }
+
+    .nav {
+    display: flex;
+    gap: 1.5rem;
+    }
+    .content {
+    display: grid;
+    grid-template-columns: 3fr 1fr; /* main más ancho que sidebar */
+    gap: 1rem;
+    }
+    .footer {
+    background: blue;
+    padding: 1rem;
+    border-radius: 8px;
+    }
+
+    .hero {
+    min-height: 300px;
+    }
+    </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">TechChronicle</div>
+
+            <nav class="nav">
+            <a href="#">Home</a>
+            <a href="#">Blog</a>
+            <a href="#">Docs</a>
+            <a href="#">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">Hero</section>
+
+    <div class="content">
+      <main class="main">Main</main>
+      <aside class="sidebar">Sidebar</aside>
+    </div>
+
+    <footer class="footer">Footer</footer>
+
+  </div>
+</body>
+
+</html>

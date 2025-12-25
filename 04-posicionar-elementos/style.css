@@ -1,0 +1,68 @@
+*{
+    box-sizing: border-box;
+}
+
+
+#contenedor{
+    display: grid;
+    row-gap: 10px;
+    column-gap: 10px;
+
+
+    /*
+    No ocupa todo el ancho de la pagina
+    Solo el 60%
+    */
+    grid-template-columns: 30% 30% 30%;
+    grid-template-rows: repeat(4,100px);
+    grid-auto-flow: row;
+    grid-auto-rows: 100px;
+   
+    
+}
+
+.caja{
+   
+    border: 1px solid black;
+}
+
+
+/*Estos elemento los coloca auto-row*/
+.red{
+    background-color: red;
+}
+.green{
+    background-color: green;
+}
+.blue{
+    background-color: blue;
+}
+.orange{
+    background-color: orange;
+}
+
+.cabecera{
+    background-color: bisque;
+    grid-column-start: 1;
+    grid-column-end: 4;
+    text-align: center;
+    
+    
+}
+
+.nav{
+    background-color: olive;
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 2;
+    grid-row-end: 5;
+    text-align: center;
+    
+}
+
+.pie{
+    background-color: cadetblue;
+    grid-column-start: 1;
+    grid-column-end: 4;
+
+}

@@ -1,0 +1,27 @@
+#contenedor{
+    display: grid;
+    row-gap: 10px;
+    column-gap: 10px;
+    grid-template-columns: 20% auto 20%;
+    grid-template-rows: repeat(3,100px);
+    margin-left: 100px;
+    margin-right: 100px;
+}
+
+.caja{
+   
+    border: 1px solid black;
+}
+
+.red{
+    background-color: red;
+}
+.green{
+    background-color: green;
+}
+.blue{
+    background-color: blue;
+}
+.orange{
+    background-color: orange;
+}

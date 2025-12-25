@@ -1,0 +1,98 @@
+*{
+    box-sizing: border-box;
+}
+
+
+#contenedor{
+    width: 80%;
+    display: grid;
+    row-gap: 10px;
+    column-gap: 10px;
+    grid-template-columns: 1fr 0.5fr 2fr 1fr;
+    grid-template-rows: repeat(5,100px);
+ 
+    grid-template-areas: 
+    /*
+    Primera area va ocupar 4 columnas y una fila
+    */
+    "Cabecera Cabecera Cabecera Cabecera"
+    /*
+    Un espacio para el nav un hueco y dos para los items
+    */
+    "Nav . main main"
+    "Nav . main main"
+    "Nav . main main"
+    /*
+    Cuatro elementos para el pie
+    */
+    "Pie Pie Pie Pie";
+}
+
+#main{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-area: main;
+}
+
+.caja{
+    border: 1px solid black;
+}
+
+.cabecera{
+    background-color: bisque;
+    grid-area: Cabecera;
+    
+    
+}
+
+.nav{
+    background-color: olive;
+    grid-area: Nav;
+   
+    
+}
+
+.pie{
+    background-color: cadetblue;
+    grid-area: Pie;
+   
+}
+
+
+/*Estos elemento los coloca auto-row*/
+.red{
+    background-color: red;
+    
+}
+.green{
+    background-color: green;
+   
+}
+.blue{
+    background-color: blue;
+   
+}
+.orange{
+    background-color: orange;
+   
+}
+
+.red2{
+    background-color: red;
+   
+}
+.green2{
+    background-color: green;
+   
+}
+
+@media (max-width: 600px) {
+    #contenedor {
+        /* Cambiamos el mapa: todo en una columna */
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "Cabecera"
+            "main"
+            "Pie";
+    }
+}

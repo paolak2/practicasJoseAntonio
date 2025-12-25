@@ -1,0 +1,61 @@
+body{
+    text-align: center;
+}
+
+#contenedorGrid{
+    width:  80%;
+    border: 2px solid orange;
+    display: grid;
+    grid-template-columns: 20% 50% 30%;
+
+}
+
+#contenedorGrid2{
+    width:  80%;
+    border: 2px solid orange;
+    display: grid;
+    grid-template-columns: 100px auto 100px 100px;
+
+}
+
+#contenedorGrid3{
+    width:  80%;
+    border: 2px solid orange;
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+
+}
+
+#contenedorGrid4{
+    width:  80%;
+    border: 2px solid orange;
+    display: grid;
+    grid-template-columns: [id] 100px [nombre] 300px [apellidos] auto;
+
+}
+
+.comun{
+    border: 2px solid #222;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    padding: 20px;
+    margin: 20px;
+
+}
+
+.caja1{
+    background-color: olive;
+}
+
+.caja2{
+    background-color: blueviolet;
+}
+
+.caja3{
+    background-color: coral;
+}
+
+.caja4{
+    background-color: cornflowerblue;
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="header-fecha">
+            <div class="info-fecha">
+                <p id="fecha"></p>
+                <div class="redes">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div> 
+            </div>
+        </div>
+            
+        <header class="contenedor-header">
+                <div class="logo">
+                    <div class="logo-icon">TC</div>
+                    <h1 class="logo-text">TechChronicle</h1>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="#">Navigation</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Docs</a>
+                    <a href="#">Test</a>
+                    <a href="#">Events</a>
+                    <a href="#">Contact</a>
+                </nav>
+        </header>
+        
+        <div class="hero">
+            <div class="imagenppal">
+                <img src="./files/skylineMadrid.avif" alt="">
+            </div>
+            <div class="hero2"></div>
+            <div class="hero1">
+                    <h1>Innovate Your Future</h1>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Officia quibusdam eveniet atque.</p>
+            </div>
+        </div>
+
+        <div class="content">
+                <div class="main">
+                    <div class="cabecera-main"> 
+                        <h4>Blog</h4>
+                        <h1>Innovate Your Future to Eoperate Your Future</h1>
+                        <div class="main-info">
+                            <p>Fecha: </p>
+                            <p>Sosted by Resouare</p>
+                        </div>
+                    </div>
+                    <div class="contenido-main">
+                        <div class="cont">
+                            <div class="contenido-img">
+                                <img src="./files/skylineMadrid.avif" alt="" >
+                            </div>
+                            <div class="contenido-p">
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempora earum ipsa alias incidunt. Sapiente commodi fugiat unde possimus? Temporibus minus saepe facilis, reprehenderit omnis ullam ducimus fugit earum enim? Aspernatur?</p>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempora earum ipsa alias incidunt. Sapiente commodi fugiat unde possimus? Temporibus minus saepe facilis, reprehenderit omnis ullam ducimus fugit earum enim? Aspernatur?</p>
+                            </div>
+                        </div>
+                        <div class="leermas">
+                            <button>Read more ></button>
+                        </div>
+                        <div class="linea"></div>
+                        <div class="info-ggral">
+                            <div class="icon-persona"><i class="bi bi-person-fill"></i></div>
+                            <div class="p-value">Fecha: </div>
+                            <div class="icon-comments"><i class="bi bi-chat-right-fill"></i></div>
+                            <div class="c-value">Comments</div>
+                            <div class="Posticon-comments"><i class="bi bi-calendar"></i></div>
+                            <div class="pc-value">Post Comment</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar">
+                    <h3>Search</h3>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search...">
+                        <button>🔍</button>
+                    </div>
+                    <div class="categories">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="#">About (9)</a></li>
+                            <li><a href="#">Dassis (2)</a></li>
+                            <li><a href="#">Categories (2)</a></li>
+                            <li><a href="#">Contact (1)</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="ad">
+                        Ad
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="copyright">
+                    <p>Copyright 2025 All rights reserved</p>
+                    <div class="redes">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div> 
+                </div>
+            </div>
+    </div>
+    <script>
+        let fechaActual = document.getElementById("fecha");
+        fechaActual.textContent = "Technocicle | " + new Date;
+    </script>
+</body>
+</html>
